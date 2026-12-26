@@ -1,0 +1,73 @@
+---
+name: rtlamr2mqtt V4
+version: 2026.12.1
+slug: rtlamr2mqtt_v4
+panel_icon: mdi:gauge
+description: RTLAMR to MQTT Bridge (RTL-SDR Blog V4 driver)
+startup: application
+boot: auto
+# Stopping rtlamr then rtl_tcp can take up to ~21s (see rtlamr2mqtt.py)
+timeout: 30
+map:
+  - config:rw
+url: https://github.com/allangood/rtlamr2mqtt
+udev: true
+usb: true
+host_network: false
+hassio_api: true
+arch:
+  - amd64
+  - aarch64
+services:
+  - mqtt:need
+options:
+  general:
+    sleep_for: 60
+    verbosity: info
+    listen_mode: false
+  custom_parameters: {}
+  mqtt:
+    ha_autodiscovery_topic: homeassistant
+    ha_status_topic: homeassistant/status
+    base_topic: "rtlamr"
+    discovery_interval: 300
+  meters: []
+
+schema:
+  general:
+    sleep_for: "int?"
+    watchdog_timeout: "int(0,)?"
+    verbosity: "list(debug|info|warning|critical|none)?"
+    device_id: "int?"
+    rtltcp_host: "str?"
+    listen_mode: "bool?"
+  mqtt:
+    host: "str?"
+    port: "int?"
+    user: "str?"
+    password: "str?"
+    tls_enabled: "bool?"
+    tls_insecure: "bool?"
+    tls_ca: "str?"
+    tls_cert: "str?"
+    tls_keyfile: "str?"
+    ha_autodiscovery_topic: "str?"
+    ha_status_topic: "str?"
+    base_topic: "str?"
+    discovery_interval: "int?"
+  custom_parameters:
+    rtltcp: "str?"
+    rtlamr: "str?"
+  meters:
+    - id: int
+      protocol: list(idm|netidm|r900|r900bcd|scm|scm+)
+      name: "str"
+      format: "str?"
+      unit_of_measurement: "str?"
+      icon: "str?"
+      device_class: list(current|energy|gas|power|water)?
+      state_class: list(measurement|total|total_increasing)?
+      expire_after: int?
+      force_update: bool?
+      manufacturer: "str?"
+      model: "str?"
